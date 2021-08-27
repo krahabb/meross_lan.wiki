@@ -9,6 +9,7 @@ So, this wiki is just beginning so ...please be kind to me ;)
 # Guides
 - the 'definitive' [MQTT setup guide](https://github.com/krahabb/meross_lan/discussions/63) thanks to [Ostepanov](https://github.com/Ostepanov)
 - another MQTT setup info and guide if you prefer your own Mosquitto environment (not HASSIO addon): [Meross wiki](https://github.com/bytespider/Meross/wiki/MQTT) by [bytespider](https://github.com/bytespider)
+- my own [MQTT environment](https://github.com/krahabb/meross_lan/wiki/Mosquitto-Mon-Amour) (based on [bytespider](https://github.com/bytespider/Meross/wiki/MQTT))
 - a detailed explanation of the [Meross protocol/infrastructure](https://github.com/albertogeniola/MerossIot/wiki) thanks to [albertogeniola](https://github.com/albertogeniola). Also [here](https://albertogeniola.github.io/MerossIot/meross-protocol.html) from the same source
 - another source of reverse engineered informations about the [Meross protocol](https://github.com/arandall/meross/blob/master/doc/protocol.md) from [arandall](https://github.com/arandall)
 # Tools
