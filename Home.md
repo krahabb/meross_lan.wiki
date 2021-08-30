@@ -13,6 +13,6 @@ So, this wiki is just beginning so ...please be kind to me ;)
 - a detailed explanation of the [Meross protocol/infrastructure](https://github.com/albertogeniola/MerossIot/wiki) thanks to [albertogeniola](https://github.com/albertogeniola). Also [here](https://albertogeniola.github.io/MerossIot/meross-protocol.html) from the same source
 - another source of reverse engineered informations about the [Meross protocol](https://github.com/arandall/meross/blob/master/doc/protocol.md) from [arandall](https://github.com/arandall)
 # Tools
-This tools are our 'swiss army knives':
+These tools are our 'swiss army knives':
 - [Meross utilities](https://github.com/bytespider/Meross). This is a complete command line toolset useful to 'get control' of your devices. This tools will allow you to inquiry your devices and pair them to your own MQTT environment (they work very well: any issue usually lie in the MQTT broker configuration)
 - [Custom pairer for Meross devices](https://github.com/albertogeniola/meross_pair). The same as before, just more 'user friendly' and streamlined. This is an Android app which basically do the same 'pairing' configuration as [Meross utilities](https://github.com/bytespider/Meross). Used to be a bit clunky but it improved a lot and now it works like a charm: Open the app, scan for devices, detect, reconfigure, you're done!
