@@ -21,7 +21,7 @@ There are now 2 energy measures per device in meross_lan and they work as this:
   - as far as the device is powered it measures energy even if not connected to HA (so you don't lose data should you have HA offline or any connection issue)
   - resets at device midnight local time
   - even if unusual it sometimes fails because of firmware bugs (not always 'patchable' at meross_lan level)
-  - on HA restarts, if meross_lan was offsetting the data for the day, it will keep (restore) the offset for the day
+  - on HA restarts, if meross_lan was offsetting (this happens when the device 'bugs' its correct midnight reset) the data for the day, it will try keep (restore) the patch offset for the day
 - ### 'energy_estimate' (newer software implementation): 
   - it is slightly less accurate since it estimates energy only on power sampling (which happens every 30 sec by default) by HA/meross_lan
   - if HA is not running it doesnt measure (so you lose data)
