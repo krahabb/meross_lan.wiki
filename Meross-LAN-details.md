@@ -1,7 +1,7 @@
 Some useful infos on the way `meross_lan` works for some specific features. This is of course a work in progress and this page is just a quick summary of some 'special' behaviors to take care of when using this integration.
 
 # DND light
-This a light entity representing what Meross calls 'DND' (do not disturb) in its implementation and usually represents a visual hint on the device (like a sort of 'presence' light) about its own state. On plugs for example, you can enable this light in order to see the state of the plug (on/off, connecting, etc) or disable it if it annoys you in the dark
+This is a light entity representing what Meross calls 'DND' (do not disturb) in its implementation and usually represents a visual hint on the device (like a sort of 'presence' light) about its own state. On plugs for example, you can enable this light in order to see the state of the plug (on/off, connecting, etc) or disable it if it annoys you in the dark
 
 # Energy consumption
 Some Meross plugs are able to measure the energy consumption (Wh or kWh) of the appliances connected and this value is internally reset every day. What you usually see on the official app might be longer term statistics (weekly-monthly-or so) but the device itself (at least at the current level of knowledge/implementation) just reports daily reset consumptions. It also carries a short history (about 1 month) of the last daily consumption values which `meross_lan` ignores.  
