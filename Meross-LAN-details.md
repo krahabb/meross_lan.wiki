@@ -6,6 +6,7 @@ Some useful infos on the way `meross_lan` works for some specific features. This
   - connection of remote devices (second home or wherever your devices are installed)
   - synchronization of device names stored in your cloud profile (only Meross profile -> HA)
   - increased device connection resiliency since it can now be reached in HTTP (LAN mode - default) and over cloud MQTT at the same time
+
 When a cloud profile is configured and enabled `meross_lan` keeps defaulting to HTTP (if it works!) for any 'solicited' connection (commands, polls) and just listens for push updates over cloud MQTT. This should prevent cloud bans (by limiting cloud queries) or unneded WAN traffic. Beside the specific MQTT sessions for managing each device, `meross_lan` also queries the Meross cloud http api endpoints (once every 24 hours) in order to refresh it's own copy of the cloud profile info's (list of devices, names).
 If you don't want Meross cloud traffic, just disable the cloud profile configuration entry (this is slightly better for `meross_lan` than totally removing the configuration since it allows some internal optimizations) or delete it. Both of these will 'shutdown' the meross cloud features and so prevent any outbound traffic.
 Or, you can decide you still want the cloud discovery and profile synchronization working, but you don't want to use cloud MQTT (no instant pushes, no protocol failover) and you can force this at the device configuration level by forcing the protocol use to `HTTP`
