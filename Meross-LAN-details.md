@@ -1,7 +1,23 @@
 Some useful infos on the way `meross_lan` works for some specific features. This is of course a work in progress and this page is just a quick summary of some 'special' behaviors to take care of when using this integration.
 
-# DND light
-This is a light entity representing what Meross calls 'DND' (do not disturb) in its implementation and usually represents a visual hint on the device (like a sort of 'presence' light) about its own state. On plugs for example, you can enable this light in order to see the state of the plug (on/off, connecting, etc) or disable it if it annoys you in the dark
+# Local and Cloud modes
+`meross_lan` used to be a 'local only' integration preventing any cloud connection by just using HTTP to connect directly your devices in LAN or MQTT to a private broker. Starting with version `4.0.0 (Cloudy)`, configuring a 'Meross cloud profile', suddenly enables MQTT communication to the Meross cloud brokers for your devices officially paired with the Meross app. I'm not going over any concern with this, everyone has it's opinion, but here are the features and options of this new behavior
+  - instant status updates for asynchronous events (switch toggles, garage opener and so on..)
+  - connection of remote devices (second home or wherever your devices are installed)
+  - synchronization of device names stored in your cloud profile (only Meross profile -> HA)
+  - increased device connection resiliency since it can now be reached in HTTP (LAN mode - default) and over cloud MQTT at the same time
+When a cloud profile is configured and enabled `meross_lan` keeps defaulting to HTTP (if it works!) for any 'solicited' connection (commands, polls) and just listens for push updates over cloud MQTT. This should prevent cloud bans (by limiting cloud queries) or unneded WAN traffic. Beside the specific MQTT sessions for managing each device, `meross_lan` also queries the Meross cloud http api endpoints (once every 24 hours) in order to refresh it's own copy of the cloud profile info's (list of devices, names).
+If you don't want Meross cloud traffic, just disable the cloud profile configuration entry (this is slightly better for `meross_lan` than totally removing the configuration since it allows some internal optimizations) or delete it. Both of these will 'shutdown' the meross cloud features and so prevent any outbound traffic.
+Or, you can decide you still want the cloud discovery and profile synchronization working, but you don't want to use cloud MQTT (no instant pushes, no protocol failover) and you can force this at the device configuration level by forcing the protocol use to `HTTP`
+
+# DND mode/light
+This is a light entity representing what Meross calls 'DND' (do not disturb) in its implementation and usually represents a visual hint on the device (like a sort of 'presence' light) about its own state. On plugs for example, you can enable this light in order to see the state of the plug (on/off, connecting, etc) or disable it if it annoys you in the dark. This entity is marked as a 'configuration entity' in HA terms and is by default visible in the device page in HA UI. If you want to access it in your lovelace cards you have to manually add it.
+
+# Wifi signal strength
+This (diagnostic) sensor is available for every meross wifi device and could be accessed on the device page. It is refreshed every 5 minutes.
+
+# Protocol sensor
+This is a diagnostic sensor (disabled by default) useful if you want to see the actual connection state of the device i.e. if it is using MQTT or HTTP to communicate (or nothing when disconnected) and the state of the underlying services exposed as attributes.
 
 # Energy consumption
 Some Meross plugs are able to measure the energy consumption (Wh or kWh) of the appliances connected and this value is internally reset every day. What you usually see on the official app might be longer term statistics (weekly-monthly-or so) but the device itself (at least at the current level of knowledge/implementation) just reports daily reset consumptions. It also carries a short history (about 1 month) of the last daily consumption values which `meross_lan` ignores.  
