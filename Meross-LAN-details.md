@@ -18,7 +18,7 @@ This is a light entity representing what Meross calls 'DND' (do not disturb) in 
 This (diagnostic) sensor is available for every meross wifi device and could be accessed on the device page. It is refreshed every 5 minutes.
 
 # Protocol sensor
-This is a diagnostic sensor (disabled by default) useful if you want to see the actual connection state of the device i.e. if it is using MQTT or HTTP to communicate (or nothing when disconnected) and the state of the underlying services exposed as attributes.
+This is a diagnostic sensor (disabled by default) useful if you want to see the actual connection state of the device i.e. if it is using MQTT or HTTP to communicate (or nothing when disconnected) and the state of the underlying services exposed as attributes. You can find it in the device page and eventually enable it if you want to 'inspect' what is going on.
 
 # Energy consumption
 Some Meross plugs are able to measure the energy consumption (Wh or kWh) of the appliances connected and this value is internally reset every day. What you usually see on the official app might be longer term statistics (weekly-monthly-or so) but the device itself (at least at the current level of knowledge/implementation) just reports daily reset consumptions. It also carries a short history (about 1 month) of the last daily consumption values which `meross_lan` ignores.  
