@@ -15,7 +15,7 @@ This has some advantages over MQTT:
 - 'side-by-side' behaviour with official Meross App. This could be good/bad it depends, but if you like the official app and want to keep using it you can. Of course you're still on the Meross cloud : it just adds up
 - resiliency (compared to MQTT): when the broker fails (or shutdowns on purpose) you don't 'loose' your devices since you only need your LAN infrastructure to communicate
 
-Now to the befits of MQTT:
+Now to the benefits of MQTT:
 - push behaviour: when something happens on the device the broker (and HA) get instantly notified so you know of a state change when it happens (maybe 1-2 seconds later). On HTTP the integration works by periodically polling the device state
 - naming/addressing independence: in order to talk via HTTP we need to know the device address. If the address changes or name resolution fails (why not?) you can't contact the device anymore. On MQTT the integration doesn't have to bother: the device presents itself whatever its address is
 
